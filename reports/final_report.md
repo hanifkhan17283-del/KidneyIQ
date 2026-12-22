@@ -1,6 +1,8 @@
 # KidneyCare AI — Results Report
 
-*Generated automatically on 2026-12-21 08:15 UTC by `scripts/run_pipeline.py`.*
+**Project author:** Hanif Khan
+
+*Generated automatically on 2026-12-22 20:23 UTC by `scripts/run_pipeline.py`.*
 
 > KidneyCare AI is an educational research project. Its predictions are NOT a medical diagnosis and must not be used for clinical decisions. Always consult a qualified healthcare professional.
 
@@ -20,14 +22,14 @@ Imputation (median / most frequent), one-hot encoding, scaling and feature selec
 
 | Experiment | Model | #Features | Accuracy | Precision | Recall | F1 | ROC-AUC | Train time (s) |
 |---|---|---|---|---|---|---|---|---|
-| A: All features | Logistic Regression | 24 | 0.991 ± 0.012 | 0.990 ± 0.019 | 0.995 ± 0.010 | 0.993 ± 0.010 | 0.999 ± 0.001 | 0.005 |
-| A: All features | Decision Tree | 24 | 0.966 ± 0.023 | 0.971 ± 0.023 | 0.975 ± 0.027 | 0.973 ± 0.018 | 0.966 ± 0.026 | 0.005 |
-| A: All features | Random Forest | 24 | 0.991 ± 0.012 | 0.986 ± 0.019 | 1.000 ± 0.000 | 0.993 ± 0.010 | 0.999 ± 0.001 | 0.123 |
-| A: All features | SVM | 24 | 0.997 ± 0.006 | 0.995 ± 0.010 | 1.000 ± 0.000 | 0.998 ± 0.005 | 1.000 ± 0.000 | 0.010 |
-| B: Selected features | Logistic Regression | 8 | 0.981 ± 0.018 | 0.981 ± 0.027 | 0.990 ± 0.020 | 0.985 ± 0.014 | 0.999 ± 0.002 | 0.152 |
-| B: Selected features | Decision Tree | 8 | 0.972 ± 0.023 | 0.981 ± 0.028 | 0.975 ± 0.027 | 0.977 ± 0.018 | 0.979 ± 0.021 | 0.142 |
-| B: Selected features | Random Forest | 8 | 0.991 ± 0.019 | 0.995 ± 0.010 | 0.990 ± 0.020 | 0.992 ± 0.015 | 1.000 ± 0.001 | 0.259 |
-| B: Selected features | SVM | 8 | 0.984 ± 0.017 | 0.981 ± 0.027 | 0.995 ± 0.010 | 0.988 ± 0.013 | 0.999 ± 0.002 | 0.151 |
+| A: All features | Logistic Regression | 24 | 0.991 ± 0.012 | 0.990 ± 0.019 | 0.995 ± 0.010 | 0.993 ± 0.010 | 0.999 ± 0.001 | 0.012 |
+| A: All features | Decision Tree | 24 | 0.966 ± 0.023 | 0.971 ± 0.023 | 0.975 ± 0.027 | 0.973 ± 0.018 | 0.966 ± 0.026 | 0.011 |
+| A: All features | Random Forest | 24 | 0.991 ± 0.012 | 0.986 ± 0.019 | 1.000 ± 0.000 | 0.993 ± 0.010 | 0.999 ± 0.001 | 0.318 |
+| A: All features | SVM | 24 | 0.997 ± 0.006 | 0.995 ± 0.010 | 1.000 ± 0.000 | 0.998 ± 0.005 | 1.000 ± 0.000 | 0.025 |
+| B: Selected features | Logistic Regression | 8 | 0.981 ± 0.018 | 0.981 ± 0.027 | 0.990 ± 0.020 | 0.985 ± 0.014 | 0.999 ± 0.002 | 0.377 |
+| B: Selected features | Decision Tree | 8 | 0.972 ± 0.023 | 0.981 ± 0.028 | 0.975 ± 0.027 | 0.977 ± 0.018 | 0.979 ± 0.021 | 0.362 |
+| B: Selected features | Random Forest | 8 | 0.991 ± 0.019 | 0.995 ± 0.010 | 0.990 ± 0.020 | 0.992 ± 0.015 | 1.000 ± 0.001 | 0.656 |
+| B: Selected features | SVM | 8 | 0.984 ± 0.017 | 0.981 ± 0.027 | 0.995 ± 0.010 | 0.988 ± 0.013 | 0.999 ± 0.002 | 0.365 |
 
 ## 3. Hold-out test set (unseen during training and model selection)
 
@@ -59,13 +61,13 @@ Feature-selection stability across the 5 CV folds (fraction of folds in which th
 
 | Feature | Selected in folds |
 |---|---|
-| Specific Gravity | 100% |
 | Albumin (urine) (grade 0–5) | 100% |
+| Specific Gravity | 100% |
 | Serum Creatinine (mg/dL) | 100% |
-| Hemoglobin (g/dL) | 100% |
 | Packed Cell Volume (%) | 100% |
 | Hypertension | 100% |
 | Red Blood Cell Count (millions/cmm) | 100% |
+| Hemoglobin (g/dL) | 100% |
 | Diabetes Mellitus | 80% |
 | Sodium (mEq/L) | 20% |
 
@@ -130,3 +132,4 @@ Mean |SHAP| value on the test set (impact on predicted CKD probability):
 - `reports/visualizations/14_shap_summary.png`
 - `reports/visualizations/15_shap_single_patient.png`
 - `reports/visualizations/16_calibration_curve.png`
+- `reports/visualizations/17_app_screenshot.png`

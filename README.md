@@ -2,6 +2,8 @@
 
 An educational research project exploring explainable machine learning for chronic kidney disease (CKD) risk screening, with a reproducible analysis pipeline and an interactive Streamlit application.
 
+**Project author:** Hanif Khan
+
 > **Disclaimer:** KidneyIQ is for educational research only. It is not a medical device, does not provide a diagnosis, and must not be used to guide clinical decisions. Always consult a qualified healthcare professional.
 
 ## Problem statement and objectives

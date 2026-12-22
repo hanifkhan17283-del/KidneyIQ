@@ -602,6 +602,8 @@ KidneyIQ is an undergraduate Data Science project that applies the full machine-
 workflow to real clinical data: cleaning, exploratory analysis, visualisation, leakage-free modelling,
 model comparison, feature selection and explainable AI.
 
+**Project author:** {C.PROJECT_AUTHOR}
+
 **Method**
 1. **Data:** UCI Chronic Kidney Disease dataset, 400 records and 24 features with missing values.
 2. **Leakage-free pipeline:** imputation, encoding, scaling and feature selection are fitted on training folds only.
@@ -633,7 +635,7 @@ it and do not imply clinical validity. No external validation has been performed
         st.markdown(f":material/link: Dataset: [UCI Machine Learning Repository]({C.UCI_URL})")
 
 st.markdown(
-    f"""<div class="kc-footer"><span>KidneyIQ · Data Science Semester Project</span>
+    f"""<div class="kc-footer"><span>KidneyIQ · Project by {C.PROJECT_AUTHOR}</span>
 <span>{DISCLAIMER}</span></div>""",
     unsafe_allow_html=True,
 )

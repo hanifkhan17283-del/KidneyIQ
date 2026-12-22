@@ -84,6 +84,8 @@ def write_report(meta: dict, results: pd.DataFrame, data_report: dict,
     lines = [
         "# KidneyCare AI — Results Report",
         "",
+        f"**Project author:** {C.PROJECT_AUTHOR}",
+        "",
         f"*Generated automatically on {meta['generated_at']} by `scripts/run_pipeline.py`.*",
         "",
         f"> {C.DISCLAIMER}",
@@ -327,6 +329,7 @@ def main() -> dict:
 
     meta = {
         "project": "KidneyCare AI",
+        "author": C.PROJECT_AUTHOR,
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
         "python": platform.python_version(),
         "sklearn": sklearn.__version__,

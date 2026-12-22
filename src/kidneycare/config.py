@@ -6,6 +6,8 @@ from pathlib import Path
 # --------------------------------------------------------------------------- #
 # Paths
 # --------------------------------------------------------------------------- #
+PROJECT_AUTHOR = "Hanif Khan"
+
 ROOT_DIR = Path(__file__).resolve().parents[2]
 DATASET_DIR = ROOT_DIR / "dataset"
 RAW_DIR = DATASET_DIR / "raw"

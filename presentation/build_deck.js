@@ -1,16 +1,11 @@
 // Builds KidneyIQ_Presentation.pptx from the project's real results and figures.
 // Run from this folder:  node build_deck.js
 const path = require("path");
-const fs = require("fs");
 const pptxgen = require("pptxgenjs");
 const React = require("react");
 const ReactDOMServer = require("react-dom/server");
 const sharp = require("sharp");
 const fa = require("react-icons/fa");
-const { applyTheme } = require(path.join(
-  process.env.HOME,
-  ".claude/skills/synced/8355223c-e7b3-45bc-92c3-f9d03bf15019_4cde640b-c9a0-4d22-8ec3-4142fd9ce2ed/pptx/scripts/apply_theme.js"
-));
 
 const ROOT = path.resolve(__dirname, "..");
 const FIG = (f) => path.join(ROOT, "reports", "visualizations", f);
@@ -59,6 +54,7 @@ function fitImage(slide, file, box, opts = {}) {
   pres.layout = "LAYOUT_16x9"; // 10 x 5.625 in
   pres.title = "KidneyIQ — Explainable ML for Early CKD Risk Screening";
   pres.subject = "Data Science Semester Project";
+  pres.author = "Hanif Khan";
   pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
   const C = pres.SchemeColor;
 
@@ -123,9 +119,9 @@ function fitImage(slide, file, box, opts = {}) {
     { text: "Turning Medical Data into Meaningful Insights with Explainable Machine Learning", options: { italic: true, fontSize: 15, color: C.accent1 } },
   ], { placeholder: "body" });
   s.addImage({ path: path.join(ROOT, "app", "assets", "logo.png"), x: 0.55, y: 0.3, w: 0.95, h: 0.95, altText: "KidneyIQ logo", objectName: "logo" });
-  s.addText("Data Science Semester Project · Undergraduate · December 2026", {
+  s.addText("Project author: Hanif Khan · Data Science Semester Project · December 2026", {
     x: 0.6, y: 4.7, w: 8.8, h: 0.35, fontSize: 13, color: C.background2, margin: 0, isTextBox: true });
-  s.addNotes("Introduce the project: an educational machine-learning system that screens routine medical records for patterns of Chronic Kidney Disease and explains each prediction. Emphasise that it is a research and learning project, not a diagnostic tool.");
+  s.addNotes("Project author: Hanif Khan. Introduce the project: an educational machine-learning system that screens routine medical records for patterns of Chronic Kidney Disease and explains each prediction. Emphasise that it is a research and learning project, not a diagnostic tool.");
 
   // ================= 2. Problem =================
   s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Introduction" });
@@ -414,6 +410,5 @@ function fitImage(slide, file, box, opts = {}) {
   s.addNotes("Summarise: all eleven objectives delivered, a leakage-free comparison showing 8 routine features are enough on this dataset, explanations that match clinical knowledge, and a working app. Invite questions.");
 
   await pres.writeFile({ fileName: OUT });
-  await applyTheme(OUT, THEME);
   console.log("Wrote", OUT);
 })().catch((e) => { console.error(e); process.exit(1); });
