@@ -1,13 +1,20 @@
-# 🩺 KidneyCare AI
+# KidneyIQ: Explainable Machine Learning for Chronic Kidney Disease Risk Screening
 
-**An Explainable Machine Learning System for Early Chronic Kidney Disease (CKD) Risk Screening**
+An educational research project exploring explainable machine learning for chronic kidney disease (CKD) risk screening, with a reproducible analysis pipeline and an interactive Streamlit application.
 
-*Turning Medical Data into Meaningful Insights with Explainable Machine Learning.*
+> **Disclaimer:** KidneyIQ is for educational research only. It is not a medical device, does not provide a diagnosis, and must not be used to guide clinical decisions. Always consult a qualified healthcare professional.
 
-Undergraduate Data Science semester project · Healthcare · Machine Learning
+## Problem statement and objectives
 
-> ⚠️ **Disclaimer** — KidneyCare AI is an educational research project. Its predictions are **not** a
-> medical diagnosis and must not be used for clinical decisions.
+CKD screening involves multiple clinical measurements, often with missing values. This project studies whether a machine-learning workflow can identify patterns in the public UCI CKD dataset, compare full-feature and reduced-feature models, and explain model outputs.
+
+Objectives:
+
+- Explore and clean the UCI dataset while preserving missing values for appropriate imputation.
+- Compare four classifiers using stratified cross-validation and an untouched hold-out test set.
+- Evaluate an eight-feature screening model against a model using all 24 input features.
+- Explain model behavior with SHAP and permutation importance.
+- Demonstrate an interactive screening interface while clearly communicating its limitations.
 
 ---
 
@@ -22,7 +29,7 @@ Undergraduate Data Science semester project · Healthcare · Machine Learning
 | Modelling | Logistic Regression, Decision Tree, Random Forest, SVM · stratified 80/20 split · stratified 5-fold CV | `pipeline.py`, `evaluate.py`, notebook 05 |
 | **Unique contribution** | **Experiment A (all 24 features) vs Experiment B (top-8 raw features chosen *inside every CV fold*)** — accuracy, precision, recall, F1, ROC-AUC, training time, #features | `evaluate.py`, notebook 06 |
 | Explainable AI | Permutation importance, model importance, SHAP (global beeswarm + per-patient explanations) | `explain.py`, notebook 06 |
-| Application | Streamlit app: input form for the selected features, calibrated probability, SHAP explanation, model & data dashboards | `app/streamlit_app.py` |
+| Application | Streamlit app with quick (8-feature) and full (24-feature) screening, calibrated probability, SHAP explanation, performance/data dashboards, and downloadable screening summary | `app/streamlit_app.py` |
 
 ### Methodological safeguards
 - **No data leakage:** everything learned from data (imputation statistics, encoders, scalers, feature
@@ -36,38 +43,49 @@ Undergraduate Data Science semester project · Healthcare · Machine Learning
 
 ---
 
-## Quick start
+## Installation and use (Windows PowerShell)
 
-Requires **Python 3.10–3.12** (3.12 tested).
+Use Python 3.10–3.12. The bundled scikit-learn models were produced with scikit-learn 1.7.2; the requirements file keeps that version aligned.
 
-```bash
-cd KidneyCare-AI
-python3.12 -m venv .venv
-source .venv/bin/activate            # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+From the project root:
 
-# 1) Run the complete pipeline: data → figures → experiments → XAI → models → report (~1–2 min)
-python scripts/run_pipeline.py
-
-# 2) Launch the screening app
-streamlit run app/streamlit_app.py
-
-# 3) (optional) Re-generate and execute the notebooks
-python scripts/build_notebooks.py --execute
-
-# 4) Run the tests
-pytest -q
+```powershell
+python --version
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+$env:PYTHONPATH = "$PWD\src"
+python -m streamlit run app/streamlit_app.py
 ```
 
-To explore interactively, open `notebooks/` in Jupyter (`jupyter lab`) or VS Code and run them in order
-01 → 06. They are stored with their outputs, so they can be read without being re-run.
+If PowerShell blocks virtual-environment activation, allow it for the current terminal only, then activate again:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+.\.venv\Scripts\Activate.ps1
+```
+
+Run the test suite from the project root:
+
+```powershell
+python -m pytest -q
+```
+
+The committed dataset and model artifacts are ready to use. To regenerate the data products, models, figures, and report, run `python scripts/run_pipeline.py`. **This overwrites generated files under `dataset/`, `models/`, and `reports/`; back up any local changes to those files first.** `python scripts/build_notebooks.py --execute` also rewrites and executes the notebooks, so back up notebook edits before using it.
+
+For interactive exploration, open `notebooks/` in Jupyter (`jupyter lab`) or VS Code and run notebooks 01–06 in order. The dependencies for Jupyter are included in `requirements.txt`.
 
 ---
 
 ## Project structure
 
 ```
-KidneyCare-AI/
+KidneyIQ/
+├── .streamlit/config.toml
+├── app/
+│   ├── assets/                 # Application logo
+│   └── streamlit_app.py
 ├── dataset/
 │   ├── raw/chronic_kidney_disease_full.arff   # original UCI file (+ .info.txt)
 │   ├── kidney_disease.csv                     # original data as CSV ('?' → empty)
@@ -100,11 +118,13 @@ KidneyCare-AI/
 │   ├── permutation_importance*.csv, shap_values_test.csv, outlier_summary.csv
 │   └── visualizations/         # all PNG charts
 ├── presentation/
-│   ├── KidneyIQ_Presentation.pptx        # 16-slide viva deck with speaker notes
-│   └── build_deck.js                     # regenerates it (npm install, then node build_deck.js)
+│   ├── KidneyIQ_Presentation.pptx
+│   ├── KidneyIQ_Simple_Slides.pdf
+│   └── build_deck.js
 ├── scripts/run_pipeline.py, scripts/build_notebooks.py
 ├── tests/                      # pytest suite
 ├── requirements.txt
+├── .gitignore
 └── README.md
 ```
 
@@ -115,8 +135,9 @@ KidneyCare-AI/
 **Chronic Kidney Disease** — UCI Machine Learning Repository
 <https://archive.ics.uci.edu/dataset/336/chronic+kidney+disease>
 
-400 records · 24 input features (14 numeric, 10 categorical) · binary target (250 CKD / 150 not CKD) ·
-missing values present. If `dataset/raw/` is empty, `scripts/run_pipeline.py` downloads it automatically.
+The repository includes the original UCI ARFF file and CSV derivatives: 400 records, 24 input features, a binary target (250 CKD / 150 not CKD), and missing values. The UCI source describes 11 numeric and 14 nominal attributes including the target; this implementation treats the three ordinal urine measurements as numeric, resulting in 14 numeric and 10 categorical model inputs. No separate dataset download is required for the checked-in project.
+
+The UCI page states that the dataset is available under the [Creative Commons Attribution 4.0 International (CC BY 4.0) license](https://creativecommons.org/licenses/by/4.0/). Please retain attribution: Rubini, L., Soundarapandian, P., and Eswaran, P. (2015). *Chronic Kidney Disease*. UCI Machine Learning Repository. [https://doi.org/10.24432/C5G020](https://doi.org/10.24432/C5G020).
 
 | Code | Feature | Code | Feature |
 |---|---|---|---|
@@ -135,8 +156,27 @@ missing values present. If `dataset/raw/` is empty, `scripts/run_pipeline.py` do
 
 ## Results
 
-All numbers are produced by `scripts/run_pipeline.py` and written to `reports/final_report.md` and
-`reports/model_results.csv`. See those files for the current values.
+Experiment A uses all 24 input features. Experiment B selects eight raw features inside each training fold, preventing feature-selection leakage into validation data. Each of four algorithms is assessed using stratified 5-fold cross-validation on the 320-record training split and then evaluated on the 80-record hold-out test split. Reported measures include accuracy, precision, recall, F1-score, ROC-AUC, specificity, Brier score, false positives/negatives, and training time. The selection rule uses cross-validation recall first, then F1, ROC-AUC, and F1 stability; the hold-out test set is not used to select the model.
+
+Current results are recorded in [`reports/final_report.md`](reports/final_report.md) and [`reports/model_results.csv`](reports/model_results.csv). They describe performance on this dataset only and should not be interpreted as evidence of clinical effectiveness.
+
+## Explainable AI
+
+- **Permutation importance** estimates how much the model score changes when an input feature is shuffled.
+- **SHAP** provides global summaries and per-record feature contributions to the estimated CKD probability. Encoded columns are grouped back to their original clinical features.
+- Tree-based feature importance is also reported where supported by the fitted estimator.
+
+These are explanations of model behavior, not causal findings or clinical reasoning.
+
+## Screenshots
+
+To add screenshots, place appropriately scrubbed PNG images in `docs/screenshots/` and embed them here using a relative Markdown link, for example:
+
+```markdown
+![KidneyIQ screening interface](docs/screenshots/screening-interface.png)
+```
+
+Do not include identifiable patient information in screenshots.
 
 ## Limitations
 
@@ -144,6 +184,10 @@ All numbers are produced by `scripts/run_pipeline.py` and written to `reports/fi
   common in the literature for this dataset and do **not** imply clinical readiness.
 - No external validation cohort.
 - Feature selection may swap between strongly correlated features (e.g. hemoglobin / packed cell volume).
+- The screening interface includes educational reference ranges and safeguards, but these are not a substitute for clinical judgment.
+- The public dataset may not represent other populations, care settings, or current clinical practice.
+
+Do not use the application for diagnosis, treatment decisions, or patient care. Do not add identifiable or confidential patient data to the repository, reports, notebooks, or screenshots. Outputs can be biased by the dataset's size, provenance, missingness, and class distribution.
 
 ## Tech stack
 
